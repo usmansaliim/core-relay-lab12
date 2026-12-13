@@ -1,0 +1,32 @@
+Core Relay - build and run
+Group: M. Usman Saleem (540398), Ahmed Afzal Bhatti (558158)
+
+We built it with g++ (MSYS2 UCRT64) and raylib installed from pacman
+(pacman -S mingw-w64-ucrt-x86_64-raylib). Run these from the project folder.
+
+Console programs (tasks 1-6):
+  g++ -std=c++17 -Iinclude src/task1_route.cpp src/board.cpp src/relay_support.cpp -o build/task1_route.exe
+  g++ -std=c++17 -Iinclude src/task2_queues.cpp src/board.cpp src/plan.cpp src/relay_support.cpp -o build/task2_queues.exe
+  g++ -std=c++17 -Iinclude src/task3_tick.cpp src/board.cpp src/plan.cpp src/sim.cpp src/relay_support.cpp -o build/task3_tick.exe
+  g++ -std=c++17 -Iinclude src/task4_traces.cpp src/board.cpp src/plan.cpp src/sim.cpp src/relay_support.cpp -o build/task4_traces.exe
+  g++ -std=c++17 -Iinclude src/task5_maze.cpp src/maze.cpp src/board.cpp src/relay_support.cpp -o build/task5_maze.exe
+  g++ -std=c++17 -Iinclude src/task6_generate.cpp src/generate.cpp src/maze.cpp src/sim.cpp src/plan.cpp src/board.cpp src/relay_support.cpp -o build/task6_generate.exe
+  task5 and task6 ask for a seed (we used 250)
+
+Raylib warm-up:
+  g++ -std=c++17 src/warmup.cpp -o build/warmup.exe -lraylib -lopengl32 -lgdi32 -lwinmm
+
+Game window (tasks 7-9):
+  g++ -std=c++17 -Iinclude src/main.cpp src/generate.cpp src/maze.cpp src/sim.cpp src/plan.cpp src/board.cpp src/relay_support.cpp -o build/core_relay.exe -lraylib -lopengl32 -lgdi32 -lwinmm
+  .\build\core_relay.exe
+
+CMake also works (same as the starter readme):
+  cmake -S . -B build
+  cmake --build build
+
+How to play:
+  click a robot to select it, click a tile to add a BFS route from its planned end,
+  Wait adds one idle tick, Clear Plan empties the selected robot only.
+  Run / Pause / Step / Reset control playback (0.5 s per tick).
+  Fixed Map loads the training map, type a seed and press Generate for a maze,
+  Winning Plan loads the replay that the generator verified.

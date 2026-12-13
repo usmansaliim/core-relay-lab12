@@ -4,9 +4,15 @@ project(CoreRelayStarter LANGUAGES C CXX)
 option(RELAY_BUILD_WINDOW "Build the raylib starter window" ON)
 set(RELAY_RAYLIB_SOURCE_DIR "" CACHE PATH "Optional path to an unpacked raylib source tree")
 
-add_library(relay_support STATIC src/relay_support.cpp)
+add_library(relay_support STATIC src/relay_support.cpp src/board.cpp src/plan.cpp src/sim.cpp src/maze.cpp src/generate.cpp)
 target_include_directories(relay_support PUBLIC include)
 target_compile_features(relay_support PUBLIC cxx_std_17)
+
+# console programs for tasks 1-6
+foreach(t task1_route task2_queues task3_tick task4_traces task5_maze task6_generate)
+    add_executable(${t} src/${t}.cpp)
+    target_link_libraries(${t} PRIVATE relay_support)
+endforeach()
 
 if(RELAY_BUILD_WINDOW)
     if(RELAY_RAYLIB_SOURCE_DIR)
@@ -17,4 +23,6 @@ if(RELAY_BUILD_WINDOW)
     endif()
     add_executable(core_relay src/main.cpp)
     target_link_libraries(core_relay PRIVATE relay_support raylib)
+    add_executable(warmup src/warmup.cpp)
+    target_link_libraries(warmup PRIVATE raylib)
 endif()

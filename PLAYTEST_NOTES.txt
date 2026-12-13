@@ -1,0 +1,13 @@
+Task 10 - playtest notes
+
+Started with the broken Engineer plan (B2, A2) on the fixed map.
+
+My classmate pressed Run on the broken plan and watched it fail at tick 2. She said "the Runner just stopped" and first thought the Runner was stuck on a wall. The thing that helped was the red highlight on C3 and the event line saying "C3 blocked by closed gate | Move retained". After reading it she saw the Engineer had already left the plate. She pressed Reset, and her plan was still there, which she liked. She then clicked the Engineer, clicked Wait once, and pressed Run, and the mission was won on tick 4.
+
+What confused her was that the Engineer and Runner both appeared to move on tick 2. She did not realise the Engineer is processed first, so the gate was already closed when the Runner tried to enter. This could be fixed with a note in the log or a short "processing order" label.
+
+Demonstration checks
+- Pause and step: tick stayed 2 for 5 s of pause, Step made it 3 (evidence/g6, g7)
+- Compare two runs: console repaired trace and raylib log match tick by tick (traces/)
+- Change map size: seed 250 7x7 board, Runner F4 -> F2 highlighted F3, F2 (evidence/g10)
+- Repeat a seed: seed 250 winning replay delivered on tick 9, same after Reset (evidence/g11, g12)

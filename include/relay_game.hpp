@@ -48,3 +48,8 @@ void resetSim(Sim& s, const Level& lv);
 void startRun(Sim& s, const Plans& p);
 string moveBlockReason(const Sim& s, int r, Cell target);
 string runFront(Sim& s, int r);
+
+// task 3 - one simulation tick
+string resultText(ReplayResult r);
+ReplayResult stepTick(Sim& s, bool print);
+void printState(const Sim& s);

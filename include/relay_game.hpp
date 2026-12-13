@@ -2,6 +2,7 @@
 
 #include "relay_support.hpp"
 #include <deque>
+#include <random>
 #include <string>
 #include <vector>
 using namespace std;
@@ -53,3 +54,10 @@ string runFront(Sim& s, int r);
 string resultText(ReplayResult r);
 ReplayResult stepTick(Sim& s, bool print);
 void printState(const Sim& s);
+
+// task 5 - seeded maze
+vector<string> carveMaze(mt19937& rng, int& rooms, int& passages);
+int countFloor(const vector<string>& grid, Cell from);
+
+// task 6 - objectives and replay check
+bool generateLevel(mt19937& rng, Level& out, Plans& win, int& attempt, int& deliveryTick, bool forceReject, bool print);

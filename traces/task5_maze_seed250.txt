@@ -1,0 +1,26 @@
+Enter seed: 
+Maze 1 (same rng reused):
+# # # # # # # 
+# . # . . . # 
+# . # . # # # 
+# . # . . . # 
+# . # # # . # 
+# . . . . . # 
+# # # # # # # 
+Visited rooms: 9 (need 9)
+Carved passages: 8 (need 8)
+Floor tiles reachable by BFS: 17 (need 17)
+Check: passed
+
+Maze 2 (same rng reused):
+# # # # # # # 
+# . . . # . # 
+# # # . # . # 
+# . # . # . # 
+# . # . # . # 
+# . . . . . # 
+# # # # # # # 
+Visited rooms: 9 (need 9)
+Carved passages: 8 (need 8)
+Floor tiles reachable by BFS: 17 (need 17)
+Check: passed

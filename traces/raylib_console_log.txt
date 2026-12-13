@@ -1,0 +1,125 @@
+INFO: Initializing raylib 6.0
+INFO: Platform backend: DESKTOP (GLFW)
+INFO: Supported raylib modules:
+INFO:     > rcore:..... loaded (mandatory)
+INFO:     > rlgl:...... loaded (mandatory)
+INFO:     > rshapes:... loaded (optional)
+INFO:     > rtextures:. loaded (optional)
+INFO:     > rtext:..... loaded (optional)
+INFO:     > rmodels:... loaded (optional)
+INFO:     > raudio:.... loaded (optional)
+INFO: DISPLAY: Device initialized successfully 
+INFO:     > Display size: 1920 x 1080
+INFO:     > Screen size:  1280 x 760
+INFO:     > Render size:  1280 x 760
+INFO:     > Viewport offsets: 0, 0
+INFO: GLAD: OpenGL extensions loaded successfully
+INFO: GL: Supported extensions count: 247
+INFO: GL: OpenGL device information:
+INFO:     > Vendor:   Intel
+INFO:     > Renderer: Intel(R) Iris(R) Xe Graphics
+INFO:     > Version:  3.3.0 - Build 32.0.101.7088
+INFO:     > GLSL:     3.30 - Build 32.0.101.7088
+INFO: GL: VAO extension detected, VAO functions loaded successfully
+INFO: GL: NPOT textures extension detected, full NPOT textures supported
+INFO: GL: DXT compressed textures supported
+INFO: GL: ETC2/EAC compressed textures supported
+INFO: PLATFORM: DESKTOP (GLFW - Win32): Initialized successfully
+INFO: TEXTURE: [ID 1] Texture loaded successfully (1x1 | R8G8B8A8 | 1 mipmaps)
+INFO: TEXTURE: [ID 1] Default texture loaded successfully
+INFO: SHADER: [ID 1] Vertex shader compiled successfully
+INFO: SHADER: [ID 2] Fragment shader compiled successfully
+INFO: SHADER: [ID 3] Program shader loaded successfully
+INFO: SHADER: [ID 3] Default shader loaded successfully
+INFO: RLGL: Render batch vertex buffers loaded successfully in RAM (CPU)
+INFO: RLGL: Render batch vertex buffers loaded successfully in VRAM (GPU)
+INFO: RLGL: Default OpenGL state initialized successfully
+INFO: TEXTURE: [ID 2] Texture loaded successfully (128x128 | GRAY_ALPHA | 1 mipmaps)
+INFO: FONT: Default font loaded successfully (224 glyphs)
+INFO: SYSTEM: Working Directory: X:\Semester 3\DSA\Labs\12\CoreRelay
+INFO: TIMER: Target time per frame: 16.667 milliseconds
+Tick 1 | Engineer at B2 | cmd B2 | moved | gate opened
+Tick 1 | Scout at B4 | cmd B4 | moved | switch froze cart at E4
+Tick 1 | Runner at B3 | cmd B3 | moved
+Tick 1 | Cart at E4 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 2 | Engineer at A2 | cmd A2 | moved | gate closed
+Tick 2 | Scout at B4 | cmd none | no command, stays
+Tick 2 | Runner at B3 | cmd C3 | C3 blocked by closed gate | Move retained
+Tick 2 | Cart at E4 | frozen
+  Gate: closed | Core: not collected | Result: Running
+Tick 1 | Engineer at B2 | cmd B2 | moved | gate opened
+Tick 1 | Scout at B4 | cmd B4 | moved | switch froze cart at E4
+Tick 1 | Runner at B3 | cmd B3 | moved
+Tick 1 | Cart at E4 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 2 | Engineer at B2 | cmd Wait | waits
+Tick 2 | Scout at B4 | cmd none | no command, stays
+Tick 2 | Runner at C3 | cmd C3 | moved
+Tick 2 | Cart at E4 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 3 | Engineer at A2 | cmd A2 | moved | gate closed
+Tick 3 | Scout at B4 | cmd none | no command, stays
+Tick 3 | Runner at D3 | cmd D3 | moved | core collected
+Tick 3 | Cart at E4 | frozen
+  Gate: closed | Core: carried by Runner | Result: Running
+Tick 4 | Engineer at A2 | cmd none | no command, stays
+Tick 4 | Scout at B4 | cmd none | no command, stays
+Tick 4 | Runner at E3 | cmd E3 | moved | core delivered
+  Gate: closed | Core: carried by Runner | Result: Delivered
+Tick 1 | Engineer at B2 | cmd B2 | moved | gate opened
+Tick 1 | Scout at B4 | cmd B4 | moved | switch froze cart at E4
+Tick 1 | Runner at B3 | cmd B3 | moved
+Tick 1 | Cart at E4 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 2 | Engineer at B2 | cmd Wait | waits
+Tick 2 | Scout at B4 | cmd none | no command, stays
+Tick 2 | Runner at C3 | cmd C3 | moved
+Tick 2 | Cart at E4 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 3 | Engineer at A2 | cmd A2 | moved | gate closed
+Tick 3 | Scout at B4 | cmd none | no command, stays
+Tick 3 | Runner at D3 | cmd D3 | moved | core collected
+Tick 3 | Cart at E4 | frozen
+  Gate: closed | Core: carried by Runner | Result: Running
+Tick 1 | Engineer at C2 | cmd C2 | moved | gate opened
+Tick 1 | Scout at D3 | cmd D3 | moved | switch froze cart at F2
+Tick 1 | Runner at D5 | cmd D5 | moved
+Tick 1 | Cart at F2 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 2 | Engineer at C2 | cmd none | no command, stays
+Tick 2 | Scout at D3 | cmd none | no command, stays
+Tick 2 | Runner at D6 | cmd D6 | moved
+Tick 2 | Cart at F2 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 3 | Engineer at C2 | cmd none | no command, stays
+Tick 3 | Scout at D3 | cmd none | no command, stays
+Tick 3 | Runner at E6 | cmd E6 | moved
+Tick 3 | Cart at F2 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 4 | Engineer at C2 | cmd none | no command, stays
+Tick 4 | Scout at D3 | cmd none | no command, stays
+Tick 4 | Runner at F6 | cmd F6 | moved | core collected
+Tick 4 | Cart at F2 | frozen
+  Gate: open | Core: carried by Runner | Result: Running
+Tick 5 | Engineer at C2 | cmd none | no command, stays
+Tick 5 | Scout at D3 | cmd none | no command, stays
+Tick 5 | Runner at F5 | cmd F5 | moved
+Tick 5 | Cart at F2 | frozen
+  Gate: open | Core: carried by Runner | Result: Running
+Tick 6 | Engineer at C2 | cmd none | no command, stays
+Tick 6 | Scout at D3 | cmd none | no command, stays
+Tick 6 | Runner at F4 | cmd F4 | moved
+Tick 6 | Cart at F2 | frozen
+  Gate: open | Core: carried by Runner | Result: Running
+Tick 7 | Engineer at C2 | cmd none | no command, stays
+Tick 7 | Scout at D3 | cmd none | no command, stays
+Tick 7 | Runner at F3 | cmd F3 | moved | core delivered
+  Gate: open | Core: carried by Runner | Result: Delivered
+Tick 1 | Engineer at C2 | cmd C2 | moved | gate opened
+Tick 1 | Scout at E2 | cmd E2 | moved | switch froze cart at B6
+Tick 1 | Runner at F5 | cmd F5 | moved
+Tick 1 | Cart at B6 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 2 | Engineer at C2 | cmd none | no command, stays
+Tick 2 | Scout at E2 | cmd

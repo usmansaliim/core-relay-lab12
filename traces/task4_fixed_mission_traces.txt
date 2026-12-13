@@ -1,0 +1,80 @@
+Successful plan:
+  Engineer: B2 Wait Wait A2 
+  Scout: B4 
+  Runner: B3 C3 D3 E3 
+Tick 1 | Engineer at B2 | cmd B2 | moved | gate opened
+Tick 1 | Scout at B4 | cmd B4 | moved | switch froze cart at E4
+Tick 1 | Runner at B3 | cmd B3 | moved
+Tick 1 | Cart at E4 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 2 | Engineer at B2 | cmd Wait | waits
+Tick 2 | Scout at B4 | cmd none | no command, stays
+Tick 2 | Runner at C3 | cmd C3 | moved
+Tick 2 | Cart at E4 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 3 | Engineer at B2 | cmd Wait | waits
+Tick 3 | Scout at B4 | cmd none | no command, stays
+Tick 3 | Runner at D3 | cmd D3 | moved | core collected
+Tick 3 | Cart at E4 | frozen
+  Gate: open | Core: carried by Runner | Result: Running
+Tick 4 | Engineer at A2 | cmd A2 | moved | gate closed
+Tick 4 | Scout at B4 | cmd none | no command, stays
+Tick 4 | Runner at E3 | cmd E3 | moved | core delivered
+  Gate: closed | Core: carried by Runner | Result: Delivered
+Outcome: Delivered on tick 4
+
+Broken plan (no Engineer waits):
+  Engineer: B2 A2 
+  Scout: B4 
+  Runner: B3 C3 D3 E3 
+Tick 1 | Engineer at B2 | cmd B2 | moved | gate opened
+Tick 1 | Scout at B4 | cmd B4 | moved | switch froze cart at E4
+Tick 1 | Runner at B3 | cmd B3 | moved
+Tick 1 | Cart at E4 | frozen
+Tick 2 | Engineer at A2 | cmd A2 | moved | gate closed
+Tick 2 | Scout at B4 | cmd none | no command, stays
+Tick 2 | Runner at B3 | cmd C3 | C3 blocked by closed gate | Move retained
+Tick 2 | Cart at E4 | frozen
+Tick 3 | Engineer at A2 | cmd none | no command, stays
+Tick 3 | Scout at B4 | cmd none | no command, stays
+Tick 3 | Runner at B3 | cmd C3 | C3 blocked by closed gate | Move retained
+Tick 3 | Cart at E4 | frozen
+...
+Front of Runner queue at the end: C3
+Outcome: Failed on tick 12
+
+Engineer waits = 0 -> Failed
+Engineer waits = 1 -> Delivered
+
+Repaired plan:
+  Engineer: B2 Wait A2 
+  Scout: B4 
+  Runner: B3 C3 D3 E3 
+Tick 1 | Engineer at B2 | cmd B2 | moved | gate opened
+Tick 1 | Scout at B4 | cmd B4 | moved | switch froze cart at E4
+Tick 1 | Runner at B3 | cmd B3 | moved
+Tick 1 | Cart at E4 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 2 | Engineer at B2 | cmd Wait | waits
+Tick 2 | Scout at B4 | cmd none | no command, stays
+Tick 2 | Runner at C3 | cmd C3 | moved
+Tick 2 | Cart at E4 | frozen
+  Gate: open | Core: not collected | Result: Running
+Tick 3 | Engineer at A2 | cmd A2 | moved | gate closed
+Tick 3 | Scout at B4 | cmd none | no command, stays
+Tick 3 | Runner at D3 | cmd D3 | moved | core collected
+Tick 3 | Cart at E4 | frozen
+  Gate: closed | Core: carried by Runner | Result: Running
+Tick 4 | Engineer at A2 | cmd none | no command, stays
+Tick 4 | Scout at B4 | cmd none | no command, stays
+Tick 4 | Runner at E3 | cmd E3 | moved | core delivered
+  Gate: closed | Core: carried by Runner | Result: Delivered
+Outcome: Delivered on tick 4
+
+Additional checks:
+Clear Scout plan: expected win on tick 5, got Delivered on tick 5
+  Tick 4 | Runner at D3 | cmd E3 | E3 blocked by cart | Move retained
+  Tick 5 | Runner at E3 | cmd E3 | moved | core delivered
+Delay Scout by one tick: expected fail, got Failed on tick 12, cart at E3
+Append waypoint C2: expected rejected, got "C2 is a wall", Runner plan still has 4 moves
+Reset and repeat: expected same events, got same (15 events, Delivered on tick 4)
